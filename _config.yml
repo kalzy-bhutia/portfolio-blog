@@ -1,0 +1,4 @@
+# GitHub Pages: keep working files in the repo but off the public site.
+exclude:
+  - videos
+  - redesign-brief.md

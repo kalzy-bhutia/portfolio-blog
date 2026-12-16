@@ -1,0 +1,60 @@
+/* Shared look for the kalzang.com films. Colours, type and the clay
+   shadow recipe are copied from css/tokens.css so the films match the site. */
+@font-face { font-family: 'Bricolage Grotesque'; src: url('fonts/bricolage-grotesque-wght.woff2') format('woff2'); font-weight: 200 800; }
+@font-face { font-family: 'Inter'; src: url('fonts/inter-wght.woff2') format('woff2'); font-weight: 100 900; }
+@font-face { font-family: 'JetBrains Mono'; src: url('fonts/jetbrains-mono-500.woff2') format('woff2'); font-weight: 500; }
+@font-face { font-family: 'Caveat'; src: url('fonts/caveat-600.woff2') format('woff2'); font-weight: 600; }
+
+:root {
+  --c-canvas: #F6F3EE; --c-paper: #FCFBF8; --c-ink: #25252B; --c-ink-soft: #585862; --c-line: #E2DDD5;
+  --c-blush: #F1C9CF; --c-lavender: #C9C4EC; --c-sage: #B5CFC0; --c-butter: #F4D97A;
+  --c-accent: #D2381F; --c-accent-deep: #8E2412;
+  --f-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --f-body: 'Inter', system-ui, sans-serif;
+  --f-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --f-hand: 'Caveat', cursive;
+  --sh-md: 0 2px 0 rgba(255,255,255,.8) inset, 8px 24px 56px -28px rgba(42,36,64,.3);
+  --sh-clay: inset 6px 8px 12px rgba(255,255,255,.55), inset -8px -12px 20px rgba(37,37,43,.14), 8px 20px 40px -20px rgba(42,36,64,.35);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--c-canvas); overflow: hidden; }
+#stage { position: relative; overflow: hidden; background: var(--c-canvas); color: var(--c-ink); font-family: var(--f-body); }
+/* a quiet warm vignette so the ivory never reads as a flat fill */
+#stage::before { content: ""; position: absolute; inset: 0; background:
+  radial-gradient(ellipse at 22% 12%, rgba(255,255,255,.9), transparent 55%),
+  radial-gradient(ellipse at 85% 95%, rgba(201,196,236,.22), transparent 55%); }
+.scene, .cam { position: absolute; inset: 0; }
+.abs { position: absolute; }
+.clay-defs { position: absolute; width: 0; height: 0; }
+svg { overflow: visible; display: block; }
+
+.display { font-family: var(--f-display); font-weight: 800; letter-spacing: -.03em; line-height: .98; }
+.soft { color: var(--c-ink-soft); }
+.hand { font-family: var(--f-hand); font-weight: 600; line-height: 1.05; }
+.eyebrow { font-family: var(--f-mono); letter-spacing: .02em; color: var(--c-ink-soft); display: inline-flex; align-items: center; gap: .6em; text-transform: uppercase; white-space: nowrap; }
+.eyebrow::before { content: ""; width: 1.1em; height: .8em; border-radius: .22em; background: var(--c-accent);
+  box-shadow: inset 2px 2px 2px rgba(255,255,255,.4), inset -2px -2px 3px rgba(0,0,0,.18); }
+.pill { display: inline-flex; align-items: center; gap: .7em; font-family: var(--f-mono); padding: .55em 1em .55em .85em; border-radius: 999px;
+  background: var(--c-paper); box-shadow: inset 0 0 0 2px var(--c-line), 4px 8px 20px -8px rgba(42,36,64,.18); white-space: nowrap; }
+.pill .dot { width: .65em; height: .65em; border-radius: 50%; background: var(--c-accent); box-shadow: 0 0 0 .25em rgba(210,56,31,.16); }
+.mpill { display: inline-flex; align-items: center; gap: .6em; font-family: var(--f-mono); padding: .5em 1em; border-radius: 999px;
+  background: rgba(255,255,255,.7); box-shadow: inset 0 0 0 2px var(--c-line); color: var(--c-ink-soft); white-space: nowrap; }
+.mpill::before { content: ""; width: .75em; height: .75em; border-radius: .25em; background: var(--dot, var(--c-lavender));
+  box-shadow: inset 1px 1px 1px rgba(255,255,255,.6), inset -1px -1px 2px rgba(0,0,0,.15); }
+.tag { font-family: var(--f-mono); letter-spacing: .02em; padding: .45em .9em; border-radius: 999px; background: var(--c-canvas);
+  box-shadow: inset 0 0 0 2px var(--c-line); color: var(--c-ink-soft); white-space: nowrap; display: inline-block; }
+.btn { display: inline-flex; align-items: center; font-family: var(--f-body); font-weight: 600; line-height: 1.2; padding: .75em 1.4em; border-radius: 999px;
+  background: var(--c-accent); color: #fff; white-space: nowrap;
+  box-shadow: inset 3px 5px 7px rgba(255,255,255,.28), inset -3px -5px 10px rgba(0,0,0,.2), 0 .18em 0 var(--c-accent-deep), 0 .5em .9em -.45em rgba(142,36,18,.6); }
+.card { background: var(--c-paper); border-radius: 44px; box-shadow: var(--sh-md); }
+.inset { border-radius: 30px; background: var(--c-canvas); box-shadow: inset 4px 6px 16px rgba(42,36,64,.1), inset -2px -2px 0 rgba(255,255,255,.8); overflow: hidden; }
+.chip { font-weight: 500; line-height: 1.25; padding: .6em 1em; border-radius: 1em; box-shadow: var(--sh-clay); color: var(--c-ink); white-space: nowrap; display: inline-block; }
+.g-lav { background: radial-gradient(circle at 30% 20%, #EDEBFB, var(--c-lavender) 62%, #A49DD3); }
+.g-sage { background: radial-gradient(circle at 30% 20%, #E2F0E8, var(--c-sage) 62%, #8FB09D); }
+.g-blush { background: radial-gradient(circle at 30% 20%, #FCE7EA, var(--c-blush) 62%, #D9A3AC); }
+.g-butter { background: radial-gradient(circle at 30% 20%, #FFF3C8, var(--c-butter) 62%, #DDBF5E); }
+.g-accent { background: radial-gradient(circle at 30% 22%, #F27A62, var(--c-accent) 60%, #A42814); }
+.block { position: absolute; border-radius: 26px; box-shadow: var(--sh-clay); }
+.note { position: absolute; border-radius: 10px 10px 40px 10px; box-shadow: var(--sh-clay); }
+.ink { fill: none; stroke: var(--c-accent); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+.peaks path { fill: none; stroke: var(--c-ink); stroke-opacity: .35; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
