@@ -281,6 +281,39 @@
   .case.film-armed .beat.is-lit .beat-icon svg { transform: none; }
 }
 
+/* ================= VIDEO CLIPS =================
+   Short films in assets/video. They have sound, so they never autoplay,
+   and preload="none" means only the poster loads until Play is pressed. */
+.clip {
+  margin: 0;
+  padding: 10px;
+  border-radius: var(--r-lg);
+  background: linear-gradient(160deg, #FFFFFF, #EFEAE1);
+  box-shadow: var(--sh-md);
+}
+.clip video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--r-md);
+  background: var(--c-canvas);
+}
+.clip--tall { width: 100%; max-width: 270px; }
+.clip--tall video { aspect-ratio: 9 / 16; }
+.clip--wide { max-width: 960px; margin: clamp(36px, 5vw, 56px) auto 0; }
+.clip--wide video { aspect-ratio: 16 / 9; }
+.case-main { display: flex; flex-direction: column; gap: clamp(24px, 3vw, 36px); min-width: 0; }
+.case-body, .ts-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 270px;
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+}
+@media (max-width: 900px) {
+  .case-body, .ts-top { grid-template-columns: minmax(0, 1fr); }
+  .clip--tall { margin-inline: auto; }
+}
+
 /* ================= TOOLKIT TRAY ================= */
 .tray {
   display: grid;
